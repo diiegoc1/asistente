@@ -1,0 +1,152 @@
+[hidden] { display: none !important; }
+
+:root {
+  --fondo: #f5f7f2;
+  --papel: #fff;
+  --tinta: #1d2a1f;
+  --suave: #5f6f61;
+  --acento: #2f7d4f;
+  --linea: #dfe6dc;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #101611;
+    --papel: #18211a;
+    --tinta: #e5efe6;
+    --suave: #9fb3a3;
+    --acento: #5fd08f;
+    --linea: #2a362c;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: var(--fondo);
+  color: var(--tinta);
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 20px 16px;
+}
+
+h1 { margin: 0; }
+
+.sub, .aviso {
+  color: var(--suave);
+  font-size: 14px;
+}
+
+#mensajes {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.msg {
+  padding: 12px 14px;
+  border-radius: 16px;
+  max-width: 85%;
+  line-height: 1.5;
+}
+
+.msg p { margin: 0; }
+
+.yo {
+  justify-self: end;
+  background: var(--acento);
+  color: #fff;
+}
+
+.ia {
+  background: var(--papel);
+  border: 1px solid var(--linea);
+}
+
+sup {
+  color: var(--acento);
+  font-weight: 700;
+  margin: 0 1px;
+}
+
+details {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--suave);
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--tinta);
+}
+
+#sugerencias {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+#sugerencias button {
+  border: 1px solid var(--linea);
+  background: var(--papel);
+  color: var(--tinta);
+  border-radius: 999px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+form {
+  display: flex;
+  gap: 8px;
+}
+
+input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--linea);
+  background: var(--papel);
+  color: var(--tinta);
+  font: inherit;
+}
+
+form button {
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--acento);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Administración (proyecto 9.1) */
+.admin-card {
+  background: var(--papel);
+  border: 1px solid var(--linea);
+  border-radius: 16px;
+  padding: 16px;
+  margin: 14px 0;
+  display: grid;
+  gap: 10px;
+}
+
+.admin-card label { font-weight: 600; }
+.admin-card input[type="file"] { max-width: 100%; }
+
+#estado {
+  min-height: 1.4em;
+  margin: 0;
+  font-size: 14px;
+  color: var(--suave);
+  white-space: pre-line;
+}
+
+#estado.ok { color: var(--acento); font-weight: 600; }
+#estado.err { color: #d23b2c; font-weight: 600; }
+#loginError { color: #d23b2c; font-size: 14px; margin: 0; min-height: 1.2em; }

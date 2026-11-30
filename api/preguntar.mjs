@@ -1,4 +1,6 @@
 // Función de Vercel: corre en el servidor. Las claves vienen de las variables de entorno.
+import { embedTexto, vectorLiteral } from "../lib/embeddings.mjs";
+
 const GEMINI_KEY = process.env.GEMINI_API_KEY;
 const MODELO = process.env.GEMINI_MODEL || "gemini-flash-latest";
 const SUPABASE_URL = process.env.SUPABASE_URL;
@@ -11,6 +13,21 @@ const cabeceras = {
 };
 
 async function buscar(pregunta) {
+  // 1) Intento híbrido: palabras + significado.
+  try {
+    const vector = vectorLiteral(await embedTexto(pregunta));
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/buscar_fragmentos_hibrido`, {
+      method: "POST",
+      headers: cabeceras,
+      body: JSON.stringify({ pregunta, consulta_embedding: vector, cantidad: 4 }),
+    });
+    if (res.ok) return res.json();
+    console.warn("Búsqueda híbrida falló, uso texto completo:", res.status);
+  } catch (err) {
+    console.warn("Búsqueda híbrida no disponible:", err.message);
+  }
+
+  // 2) Fallback: búsqueda por palabras de siempre.
   const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/buscar_fragmentos`, {
     method: "POST",
     headers: cabeceras,

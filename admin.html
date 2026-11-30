@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administración · Cargar PDF · Club Los Aromos</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <main class="admin">
+    <h1>🌳 Administración</h1>
+    <p class="sub">Cargar un nuevo documento al reglamento</p>
+
+    <form id="login" class="admin-card">
+      <label for="clave">Contraseña de administrador</label>
+      <input id="clave" type="password" autocomplete="current-password" required>
+      <button type="submit">Ingresar</button>
+      <p id="loginError" aria-live="polite"></p>
+    </form>
+
+    <section id="panel" class="admin-card" hidden>
+      <p>Elegí un PDF y se extraerá su texto en el navegador.</p>
+      <input id="pdf" type="file" accept="application/pdf" required>
+      <button id="subir" type="button">Subir y trocear</button>
+      <p id="estado" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
