@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preguntale al reglamento · Club Los Aromos</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <main>
+    <h1>🌳 Preguntale al reglamento</h1>
+    <p class="sub">Club Social y Deportivo Los Aromos</p>
+
+    <div id="mensajes" aria-live="polite"></div>
+
+    <div id="sugerencias">
+      <button type="button">¿Hasta qué día pago la cuota sin recargo?</button>
+      <button type="button">¿Puedo llevar a mi perro?</button>
+      <button type="button">¿Cuántos invitados puedo llevar?</button>
+    </div>
+
+    <form id="form">
+      <input id="pregunta" maxlength="500" placeholder="Escribí tu pregunta" autocomplete="off" required>
+      <button>Preguntar</button>
+    </form>
+
+    <p class="aviso">Las respuestas las genera una IA a partir del reglamento y pueden tener errores. Ante cualquier duda, consultá en la secretaría.</p>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
